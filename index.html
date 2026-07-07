@@ -6,17 +6,17 @@
   <title>SoundSketch Gallery</title>
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #101113;
-      --panel: #191b1f;
-      --panel-soft: #202329;
-      --text: #f4f0e8;
-      --muted: #aaa59a;
-      --line: rgba(244, 240, 232, 0.14);
-      --accent: #e6c56e;
-      --accent-2: #75c7a7;
-      --accent-3: #de766f;
-      --shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+      color-scheme: light;
+      --bg: #fbfaf7;
+      --panel: #ffffff;
+      --panel-soft: #fffdf7;
+      --text: #25282d;
+      --muted: #707780;
+      --line: rgba(37, 40, 45, 0.14);
+      --accent: #b98118;
+      --accent-2: #31866b;
+      --accent-3: #c74f4b;
+      --shadow: 0 14px 34px rgba(34, 42, 54, 0.1);
     }
 
     * {
@@ -27,9 +27,8 @@
       margin: 0;
       min-height: 100vh;
       background:
-        radial-gradient(circle at 15% 12%, rgba(117, 199, 167, 0.18), transparent 28rem),
-        radial-gradient(circle at 88% 6%, rgba(230, 197, 110, 0.15), transparent 24rem),
-        linear-gradient(135deg, #101113 0%, #17191d 48%, #111315 100%);
+        linear-gradient(180deg, rgba(49, 134, 107, 0.08), transparent 18rem),
+        linear-gradient(135deg, #ffffff 0%, var(--bg) 58%, #f4f7fb 100%);
       color: var(--text);
       font-family: "Inter", "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
       line-height: 1.5;
@@ -99,7 +98,7 @@
       min-height: 46px;
       border: 1px solid var(--line);
       border-radius: 8px;
-      background: rgba(25, 27, 31, 0.78);
+      background: rgba(255, 255, 255, 0.88);
       color: var(--text);
       padding: 0 14px;
       font: inherit;
@@ -108,7 +107,7 @@
     }
 
     .search:focus {
-      border-color: rgba(230, 197, 110, 0.72);
+      border-color: rgba(185, 129, 24, 0.58);
     }
 
     .hint {
@@ -124,14 +123,14 @@
     }
 
     .card {
-      min-height: 154px;
+      min-height: 202px;
       display: grid;
-      grid-template-rows: auto 1fr auto;
-      gap: 20px;
+      grid-template-rows: auto auto 1fr auto;
+      gap: 14px;
       border: 1px solid var(--line);
       border-radius: 8px;
       background:
-        linear-gradient(150deg, rgba(255, 255, 255, 0.052), rgba(255, 255, 255, 0)),
+        linear-gradient(150deg, rgba(49, 134, 107, 0.07), rgba(255, 255, 255, 0)),
         var(--panel);
       padding: 16px;
       box-shadow: var(--shadow);
@@ -141,11 +140,25 @@
     .card:hover,
     .card:focus-visible {
       transform: translateY(-3px);
-      border-color: rgba(230, 197, 110, 0.62);
+      border-color: rgba(185, 129, 24, 0.5);
       background:
-        linear-gradient(150deg, rgba(230, 197, 110, 0.12), rgba(117, 199, 167, 0.05)),
+        linear-gradient(150deg, rgba(185, 129, 24, 0.1), rgba(49, 134, 107, 0.08)),
         var(--panel-soft);
       outline: none;
+    }
+
+    .thumb {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 1px solid rgba(37, 40, 45, 0.1);
+      border-radius: 8px;
+      background:
+        radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.72), transparent 26%),
+        linear-gradient(135deg, rgba(49, 134, 107, 0.13), rgba(185, 129, 24, 0.14));
+      color: var(--text);
+      font-size: 2.35rem;
     }
 
     .number {
@@ -296,8 +309,49 @@
       return {
         folder,
         number: folder.slice(0, separator),
-        title: folder.slice(separator + 1)
+        title: folder.slice(separator + 1),
+        icon: getIcon(folder.slice(separator + 1))
       };
+    }
+
+    function getIcon(title) {
+      const iconRules = [
+        [/frog/i, "🐸"],
+        [/car/i, "🚗"],
+        [/plasticbag/i, "🛍️"],
+        [/keybord/i, "⌨️"],
+        [/block/i, "▦"],
+        [/voice/i, "🎤"],
+        [/egg/i, "🥚"],
+        [/cough|runny/i, "🤧"],
+        [/footsteps/i, "👣"],
+        [/straw/i, "🥤"],
+        [/barcode/i, "▥"],
+        [/brushing/i, "🪥"],
+        [/churchbell/i, "🔔"],
+        [/water/i, "💧"],
+        [/refrigerator/i, "🧊"],
+        [/musicbox/i, "🎶"],
+        [/conversation/i, "💬"],
+        [/violin/i, "🎻"],
+        [/marimba/i, "🎵"],
+        [/horn/i, "📯"],
+        [/antenna/i, "📡"],
+        [/rainbow/i, "🌈"],
+        [/bridge/i, "🌉"],
+        [/caterpillar/i, "🐛"],
+        [/flower|rose|coreopsis|primrose/i, "🌼"],
+        [/leaf|palm|bamboo|butterbur|fatsia|fishmint|photinia|setaria|goldenrod|pepperweed|thapsus|enkianthus|cogongrass/i, "🌿"],
+        [/bee|bunbunbun/i, "🐝"],
+        [/bubble/i, "🫧"],
+        [/door/i, "🚪"],
+        [/sutra/i, "📿"],
+        [/oclock/i, "🕒"],
+        [/visualizer|test/i, "〰️"]
+      ];
+
+      const matched = iconRules.find(([pattern]) => pattern.test(title));
+      return matched ? matched[1] : "♪";
     }
 
     function render(filter = "") {
@@ -306,11 +360,13 @@
         .map(parseWork)
         .filter((work) => {
           return work.folder.toLowerCase().includes(query) || work.title.toLowerCase().includes(query);
-        });
+        })
+        .sort((a, b) => Number(b.number) - Number(a.number));
 
       gallery.innerHTML = matched.map((work) => {
         return `
           <a class="card" href="./${work.folder}/" aria-label="${work.number}. ${work.title}を開く">
+            <span class="thumb" aria-hidden="true">${work.icon}</span>
             <span class="number">#${work.number.padStart(2, "0")}</span>
             <span class="title">${work.title}</span>
             <span class="path">${work.folder}/</span>
