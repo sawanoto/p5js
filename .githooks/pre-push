@@ -1,0 +1,23 @@
+#!/bin/sh
+
+git update-index -q --refresh
+
+if ! git diff --quiet; then
+  echo "Push blocked: unstaged changes are still present."
+  echo "Run 'git status --short', then commit or stash them before pushing."
+  exit 1
+fi
+
+if ! git diff --cached --quiet; then
+  echo "Push blocked: staged changes are not committed yet."
+  echo "Create a commit before pushing."
+  exit 1
+fi
+
+if [ -n "$(git ls-files --others --exclude-standard)" ]; then
+  echo "Push blocked: untracked files are still present."
+  echo "Add and commit them, or add intentional local files to .gitignore."
+  exit 1
+fi
+
+exit 0
