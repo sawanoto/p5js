@@ -214,10 +214,25 @@ function endRain() {
   return false;
 }
 
-function mousePressed() { return beginRain(); }
-function mouseReleased() { return endRain(); }
-function touchStarted() { return beginRain(); }
-function touchEnded() { return endRain(); }
+function isSoundPictureControl(event) {
+  return Boolean(event?.target?.closest?.(".home-button, .sound-button"));
+}
+
+function mousePressed(event) {
+  return isSoundPictureControl(event) ? true : beginRain();
+}
+
+function mouseReleased(event) {
+  return isSoundPictureControl(event) ? true : endRain();
+}
+
+function touchStarted(event) {
+  return isSoundPictureControl(event) ? true : beginRain();
+}
+
+function touchEnded(event) {
+  return isSoundPictureControl(event) ? true : endRain();
+}
 
 function windowResized() {
   resizeCanvas(windowWidth, windowHeight);

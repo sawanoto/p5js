@@ -3,6 +3,14 @@ window.SoundPicture = {
 
   init() {
     const button = document.querySelector(".sound-button");
+    const controls = document.querySelectorAll(".home-button, .sound-button");
+
+    for (const control of controls) {
+      for (const eventName of ["pointerdown", "pointerup", "touchstart", "touchend", "mousedown", "mouseup"]) {
+        control.addEventListener(eventName, (event) => event.stopPropagation(), { passive: true });
+      }
+    }
+
     if (!button) return;
 
     button.addEventListener("click", () => {

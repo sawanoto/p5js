@@ -38,6 +38,7 @@ canvas {
   box-shadow: 3px 3px 0 #23473d;
   font-size: 22px;
   text-decoration: none;
+  touch-action: manipulation;
   cursor: pointer;
 }
 
