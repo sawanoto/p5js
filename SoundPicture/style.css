@@ -2,8 +2,8 @@
   color-scheme: light;
   --ink: #20372f;
   --muted: #5e726a;
-  --paper: #fffaf0;
-  --sun: #f2bd4b;
+  --paper: #f7fcfb;
+  --sun: #83d2d6;
   --pond: #58a6a6;
   --leaf: #5f9362;
 }
@@ -17,7 +17,7 @@ body {
   min-height: 100vh;
   background:
     radial-gradient(circle at 12% 8%, rgba(255, 255, 255, .85) 0 7rem, transparent 7.1rem),
-    linear-gradient(145deg, #f9dda0, #f6c76c 52%, #edb14a);
+    linear-gradient(145deg, #dcf4f4, #addfe2 52%, #79c5cc);
   color: var(--ink);
   font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
 }
@@ -39,7 +39,7 @@ body {
   padding: 7px 14px;
   border: 2px solid var(--ink);
   border-radius: 999px;
-  background: rgba(255, 250, 240, .5);
+  background: rgba(247, 252, 251, .58);
   font-size: .9rem;
   font-weight: 700;
 }
@@ -54,7 +54,7 @@ h1 {
 
 h1 span {
   display: block;
-  color: #fffaf0;
+  color: #f7fcfb;
   text-shadow: 0 4px 0 var(--ink);
 }
 
