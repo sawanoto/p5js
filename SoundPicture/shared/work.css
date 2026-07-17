@@ -52,12 +52,12 @@ canvas {
 
 .home-button:focus-visible,
 .sound-button:focus-visible {
-  outline: 4px solid #f5bd48;
+  outline: 4px solid #9fdee3;
   outline-offset: 3px;
 }
 
 .sound-button[aria-pressed="true"] {
-  background: #f5bd48;
+  background: #b8edf0;
 }
 
 @media (prefers-reduced-motion: reduce) {
