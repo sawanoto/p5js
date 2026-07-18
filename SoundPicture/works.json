@@ -3,7 +3,16 @@
     "number": "01",
     "title": "Frog Rain",
     "description": "あめ、はっぱ、カエル。どんな音がするかな？",
+    "theme": "frog-rain",
     "path": "./pages/01-frog-rain/",
     "thumbnail": "./pages/01-frog-rain/FrogRain.png"
+  },
+  {
+    "number": "02",
+    "title": "Castle Fence",
+    "description": "カラフルな玉に近づくと、お城の柵が音をかなでるよ。",
+    "theme": "castle-fence",
+    "path": "./pages/02-castle-fence/",
+    "thumbnail": "./pages/02-castle-fence/CastleFence.png"
   }
 ]

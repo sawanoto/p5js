@@ -1,0 +1,15 @@
+{
+	"folders": [
+		{
+			"name": "p5js",
+			"path": "."
+		},
+		{
+			"name": "SoundPicture",
+			"path": "SoundPicture"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "p5js"
+	}
+}
