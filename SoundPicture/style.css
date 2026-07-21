@@ -155,59 +155,22 @@ h2 {
   box-shadow: 0 0 0 9px rgba(230, 248, 242, .13);
 }
 
-.work-card--castle-fence .work-card__picture {
-  background: #f8f7f3;
+.work-card--paint-fire-flower .work-card__picture {
+  background: #121211;
 }
 
-.work-card--castle-fence .work-card__picture::before,
-.work-card--castle-fence .work-card__rain {
+.work-card--paint-fire-flower .work-card__picture::before,
+.work-card--paint-fire-flower .work-card__rain {
   display: none;
 }
 
-.work-card--castle-fence .work-card__image {
+.work-card--paint-fire-flower .work-card__image {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  filter: none;
+  object-fit: cover;
+  filter: saturate(1.12) contrast(1.08);
 }
-
-.work-card__castle-balls {
-  position: absolute;
-  z-index: 3;
-  top: 50%;
-  left: 50%;
-  width: min(100cqw, 150cqh);
-  aspect-ratio: 3 / 2;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-}
-
-.work-card__castle-balls > span {
-  --ball-size: clamp(11px, 3.9%, 17px);
-  position: absolute;
-  left: calc(14.4% + var(--col) * 6.54%);
-  top: calc(34.7% + var(--row) * 24.9%);
-  width: var(--ball-size);
-  aspect-ratio: 1;
-  border: 1px solid rgba(36, 48, 45, .22);
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 32% 27%, rgba(255, 255, 255, .9) 0 9%, transparent 11%),
-    var(--ball-color);
-  box-shadow:
-    0 2px 2px rgba(20, 36, 32, .28),
-    inset -2px -3px 4px rgba(20, 36, 32, .18);
-  transform: translate(-50%, -50%);
-}
-
-.work-card__castle-balls > span[style*="--color-index: 0"] { --ball-color: #f4262d; }
-.work-card__castle-balls > span[style*="--color-index: 1"] { --ball-color: #ff7924; }
-.work-card__castle-balls > span[style*="--color-index: 2"] { --ball-color: #ffde00; }
-.work-card__castle-balls > span[style*="--color-index: 3"] { --ball-color: #1fb252; }
-.work-card__castle-balls > span[style*="--color-index: 4"] { --ball-color: #109ad6; }
-.work-card__castle-balls > span[style*="--color-index: 5"] { --ball-color: #a447ae; }
-.work-card__castle-balls > span[style*="--color-index: 6"] { --ball-color: #f897bc; }
 
 .work-card__number {
   color: #b16e27;

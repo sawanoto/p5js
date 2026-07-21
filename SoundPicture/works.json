@@ -9,10 +9,10 @@
   },
   {
     "number": "02",
-    "title": "Castle Fence",
-    "description": "カラフルな玉に近づくと、お城の柵が音をかなでるよ。",
-    "theme": "castle-fence",
-    "path": "./pages/02-castle-fence/",
-    "thumbnail": "./pages/02-castle-fence/CastleFence.png"
+    "title": "Paint Fire Flower",
+    "description": "すきな場所をタップして、夜空に絵の花火を咲かせよう。",
+    "theme": "paint-fire-flower",
+    "path": "./pages/02-paint-fire-flower/",
+    "thumbnail": "./pages/02-paint-fire-flower/PaintFireFlower.png"
   }
 ]
