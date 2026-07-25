@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>70 — Styrax Tree Seed / Cutout Cradles</title>
+  <style>
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #182116;
+    }
+    canvas { display: block; }
+    .title, .guide {
+      position: fixed;
+      z-index: 2;
+      color: rgba(245, 245, 220, .82);
+      font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+      text-shadow: 0 1px 8px rgba(20, 35, 14, .9);
+      pointer-events: none;
+    }
+    .title {
+      top: 22px;
+      left: 26px;
+      font-size: 13px;
+      letter-spacing: .2em;
+    }
+    .guide {
+      right: 23px;
+      bottom: 19px;
+      font-size: 11px;
+      letter-spacing: .14em;
+      transition: opacity .8s;
+    }
+    .guide.started { opacity: .35; }
+  </style>
+</head>
+<body>
+  <div class="title">STYRAX TREE SEED — CUTOUT CRADLES</div>
+  <div class="guide" id="guide">左右端の実を外側へドラッグ・離すと運動を再開</div>
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.11.3/lib/p5.min.js"></script>
+  <script src="sketch.js"></script>
+</body>
+</html>
