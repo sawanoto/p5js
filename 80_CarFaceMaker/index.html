@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Face Maker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div>
+        <p class="eyebrow">SOUND SKETCH 80</p>
+        <h1>Car Face Maker</h1>
+        <p class="lead">車の正面写真を、まばたきして笑う顔に。</p>
+      </div>
+      <button id="aboutButton" class="ghost" type="button">使い方</button>
+    </header>
+
+    <section class="workspace">
+      <aside class="panel">
+        <div class="step">
+          <span class="step-number">1</span>
+          <div>
+            <h2>写真を選ぶ</h2>
+            <p>正面から撮った写真がおすすめです。</p>
+          </div>
+        </div>
+        <label class="upload">
+          <input id="imageInput" type="file" accept="image/*">
+          <span>車の写真をアップロード</span>
+        </label>
+        <button id="sampleButton" class="secondary" type="button">Jimnyで試す</button>
+
+        <div class="step spaced">
+          <span class="step-number">2</span>
+          <div>
+            <h2>背景を切り抜く</h2>
+            <p>背景をなぞって透明にします。</p>
+          </div>
+        </div>
+        <div class="tool-row" role="group" aria-label="切り抜きツール">
+          <button id="eraseButton" class="tool" type="button">消す</button>
+          <button id="restoreButton" class="tool" type="button">戻す</button>
+          <button id="faceButton" class="tool active" type="button">顔調整</button>
+        </div>
+        <label class="control">ブラシの大きさ
+          <input id="brushSize" type="range" min="10" max="180" value="65">
+        </label>
+        <button id="resetMaskButton" class="secondary compact" type="button">切り抜きをリセット</button>
+        <label class="check"><input id="showRoad" type="checkbox" checked> 背景に道路を表示</label>
+        <label class="control">道路の流れる速さ
+          <input id="roadSpeed" type="range" min="0" max="160" value="75">
+        </label>
+        <label class="check"><input id="carVibration" type="checkbox" checked> 車を軽く振動させる</label>
+        <label class="control">振動の強さ
+          <input id="vibrationStrength" type="range" min="0" max="100" value="22">
+        </label>
+
+        <div class="step spaced">
+          <span class="step-number">3</span>
+          <div>
+            <h2>顔を調整</h2>
+            <p>色のついた枠をドラッグできます。</p>
+          </div>
+        </div>
+        <button id="detectButton" class="secondary" type="button">顔をもう一度探す</button>
+        <label class="control">表情
+          <select id="expression">
+            <option value="smile">にっこり</option>
+            <option value="talk">おしゃべり</option>
+            <option value="surprise">びっくり</option>
+          </select>
+        </label>
+        <label class="control">目の大きさ
+          <input id="eyeSize" type="range" min="60" max="150" value="100">
+        </label>
+        <label class="check"><input id="autoBlink" type="checkbox" checked> 自動でまばたき</label>
+        <label class="check"><input id="followPointer" type="checkbox" checked> マウスを目で追う</label>
+        <label class="check"><input id="showGuides" type="checkbox" checked> 調整枠を表示</label>
+
+        <div class="step spaced">
+          <span class="step-number">4</span>
+          <div>
+            <h2>保存する</h2>
+            <p>現在の表情をPNGにできます。</p>
+          </div>
+        </div>
+        <button id="saveButton" class="primary" type="button">画像を保存</button>
+        <button id="saveCutoutButton" class="secondary save-cutout" type="button">切り抜きPNGを保存</button>
+        <p class="privacy">画像処理はこのブラウザ内だけで行われます。</p>
+      </aside>
+
+      <div class="stage-wrap">
+        <canvas id="stage" aria-label="車の顔編集キャンバス"></canvas>
+        <div id="emptyState" class="empty-state">
+          <div class="face-icon">◉ ▰ ◉</div>
+          <strong>車の写真を入れてみよう</strong>
+          <span>ライトとグリルを自動で探します</span>
+        </div>
+        <div id="status" class="status">準備できました</div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="aboutDialog">
+    <button id="closeAbout" class="dialog-close" type="button" aria-label="閉じる">×</button>
+    <h2>使い方</h2>
+    <p>車の正面写真を選ぶと、左右のライトとグリルを推定します。青い枠が目、オレンジの枠が口です。位置が違うときは枠をドラッグしてください。</p>
+    <p>写真は外部へ送信されません。自動検出は車種や写真によってずれるため、最後は目で確認してください。</p>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
